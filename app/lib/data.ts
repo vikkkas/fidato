@@ -1,0 +1,206 @@
+export type NavItem = { href: string; label: string };
+
+export const navItems: NavItem[] = [
+  { href: "/", label: "Home" },
+  { href: "/products", label: "Products" },
+  { href: "/about", label: "About" },
+  { href: "/contact", label: "Contact" },
+];
+
+/**
+ * All photography is from Pexels (free to use under the Pexels license,
+ * no attribution required). Source page: https://www.pexels.com/photo/{id}/
+ */
+export type Product = {
+  num: string;
+  name: string;
+  desc: string;
+  src: string;
+  alt: string;
+  pexelsId: number;
+};
+
+const catalogue: [string, string, string, number][] = [
+  [
+    "Spot & Track Light",
+    "Button, spot and track systems",
+    "Row of black directional spotlights mounted on an industrial track, glowing warm against a dark ceiling",
+    675968,
+  ],
+  [
+    "Movable Light",
+    "Directional, adjustable beams",
+    "Black adjustable swing-arm wall lamps with conical shades on a stone wall",
+    35898815,
+  ],
+  [
+    "Downlighter",
+    "Recessed, glare-free light",
+    "Recessed round downlight set into a dark coffered ceiling, photographed in monochrome",
+    30294841,
+  ],
+  [
+    "COB Light",
+    "High-output single-source LEDs",
+    "Close-up of a black COB LED spotlight fixture with a visible chip-on-board light source",
+    10196700,
+  ],
+  [
+    "Linear Light",
+    "Single, dual and triple profiles",
+    "Warm linear LED profiles running along a copper-toned architectural ceiling",
+    30644177,
+  ],
+  [
+    "Surface Light",
+    "Mounted, architectural forms",
+    "Minimal black surface-mounted lamp casting a soft shadow on a white wall",
+    8243138,
+  ],
+  [
+    "Magnetic Track 35mm",
+    "Modular magnetic series",
+    "Black modular track spotlights snapped onto a slim ceiling rail, in monochrome",
+    9423268,
+  ],
+  [
+    "Magnetic Ultra Slim 5mm",
+    "Ultra slim & flexi belt series",
+    "Ultra-slim vertical light bar glowing warm white against a dark background",
+    13870949,
+  ],
+  [
+    "Application Light",
+    "Task and feature lighting",
+    "Sculptural wall sconce washed by dappled daylight on a pale plaster wall",
+    33822837,
+  ],
+  [
+    "LED Strip & Drivers",
+    "Strips, remotes, Onyx LED sheet",
+    "Thin LED strip lines glowing across a dark ribbed surface",
+    2156723,
+  ],
+];
+
+export const products: Product[] = catalogue.map(([name, desc, alt, pexelsId], i) => ({
+  num: String(i + 1).padStart(2, "0"),
+  name,
+  desc,
+  alt,
+  pexelsId,
+  src: `/images/cat-${i + 1}.jpg`,
+}));
+
+// Same picks as the design: Magnetic Track 35mm, Linear Light, Downlighter
+export const featured = [products[6], products[4], products[2]];
+
+export type Space = { name: string; desc: string; src: string; alt: string; pexelsId: number };
+
+export const spaces: Space[] = [
+  {
+    name: "Residential",
+    desc: "Warmth and intimacy for the spaces you live in.",
+    src: "/images/app-1.jpg",
+    alt: "Dark, warmly lit residential interior with backlit shelving and track spotlights",
+    pexelsId: 13722886,
+  },
+  {
+    name: "Retail",
+    desc: "Precision accents that make product the hero.",
+    src: "/images/app-2.jpg",
+    alt: "Minimal fashion boutique with garments lit by sculptural pendant lights",
+    pexelsId: 5531709,
+  },
+  {
+    name: "Hospitality",
+    desc: "Layered, atmospheric light that sets the mood.",
+    src: "/images/app-3.jpg",
+    alt: "Hotel lounge with leather armchairs bathed in layered warm light",
+    pexelsId: 18313776,
+  },
+  {
+    name: "Workspace",
+    desc: "Clean, glare-free light for focus and clarity.",
+    src: "/images/app-4.jpg",
+    alt: "Modern office workspace beneath slim black cylindrical pendant downlights",
+    pexelsId: 13068366,
+  },
+];
+
+export type Value = { num: string; title: string; body: string };
+
+export const values: Value[] = [
+  {
+    num: "01",
+    title: "Trust",
+    body: "Each fixture is engineered for performance, reliability and durability — so the light you invest in endures.",
+  },
+  {
+    num: "02",
+    title: "Precision",
+    body: "Every design decision, from lens to finish, is made with intention and exactitude.",
+  },
+  {
+    num: "03",
+    title: "Creativity",
+    body: "We design for visionaries — architects, designers and clients who see beyond the ordinary.",
+  },
+];
+
+export const marqueeNames = catalogue.map(([name]) => name);
+
+// From the printed FIDATO catalogue ("Lighting the Extraordinary")
+export const tagline = "Lighting the Extraordinary";
+
+export const catalogueFile = {
+  href: "/catalogue/FIDATO-Catalogue.pdf",
+  label: "Download catalogue",
+  meta: "PDF · 52 MB",
+};
+
+export const contactInfo = {
+  phone: "+91 63521 61220",
+  phoneHref: "tel:+916352161220",
+  email: "fidatolighting@gmail.com",
+  emailHref: "mailto:fidatolighting@gmail.com",
+  website: "www.fidatolighting.com",
+  address: "2, Chandrasen Bunglows, Judges Bunglow Lane Road, Opp. Atithi Hotel, Satellite, Ahmedabad 380015",
+};
+
+export const industries = [
+  "Residential",
+  "Commercial",
+  "Industrial",
+  "Hospitality",
+  "Sports Arena",
+  "Retail & Showrooms",
+  "Outdoor & Landscape",
+  "Educational Institutions",
+  "Architectural & Façade",
+  "Experience Centers & Galleries",
+];
+
+export const heroImage = {
+  src: "/images/hero-home.jpg",
+  alt: "Dramatic dark lounge interior washed in warm architectural cove lighting",
+  pexelsId: 13722826,
+};
+
+export const featureMagneticImage = {
+  src: "/images/feature-magnetic.jpg",
+  alt: "Black magnetic track spotlights over a dark living space with a backlit display wall",
+  pexelsId: 13722888,
+};
+
+export const bespokeImage = {
+  src: "/images/bespoke-home.jpg",
+  alt: "Sculptural geometric pendant light glowing against a black backdrop",
+  pexelsId: 35279523,
+};
+
+export const aboutStudioImage = {
+  src: "/images/about-studio.jpg",
+  alt: "Two lighting designers reviewing drawings together at a studio workbench",
+  pexelsId: 7774257,
+};

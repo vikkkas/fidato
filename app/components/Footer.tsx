@@ -1,133 +1,80 @@
-"use client";
-
 import Image from "next/image";
+import Link from "next/link";
+import { navItems, contactInfo, catalogueFile } from "../lib/data";
 
-type Page = "home" | "products" | "about" | "contact";
-
-interface FooterProps {
-  onNavigate: (page: Page) => void;
-}
-
-const navItems: { key: Page; label: string }[] = [
-  { key: "home", label: "Home" },
-  { key: "products", label: "Products" },
-  { key: "about", label: "About" },
-  { key: "contact", label: "Contact" },
-];
-
-export default function Footer({ onNavigate }: FooterProps) {
+export default function Footer() {
   return (
-    <footer style={{ background: "#0d0d0d", color: "#ffffff" }}>
-      <div style={{ maxWidth: 1440, margin: "0 auto", padding: "96px 56px 56px" }}>
-        <div
-          style={{
-            display: "grid",
-            gridTemplateColumns: "1.4fr 1fr 1fr",
-            gap: 64,
-            paddingBottom: 80,
-            borderBottom: "1px solid #262626",
-          }}
-        >
+    <footer className="bg-coal text-white">
+      <div className="mx-auto max-w-[1440px] px-6 pt-24 pb-14 sm:px-10 lg:px-14">
+        <div className="grid grid-cols-1 gap-16 border-b border-[#262626] pb-20 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr]">
           <div>
             <Image
               src="/fidato-logo-green-t.png"
               alt="FIDATO"
               height={30}
               width={140}
-              style={{ height: 30, width: "auto", display: "block", marginBottom: 28 }}
+              className="mb-7 block h-[30px] w-auto"
             />
-            <p
-              style={{
-                fontSize: 14,
-                fontWeight: 300,
-                lineHeight: 1.8,
-                color: "#9a9a9a",
-                margin: 0,
-                maxWidth: "38ch",
-              }}
-            >
-              Architecture in light, emotion in form. High-end lighting for spaces that deserve nothing less.
+            <p className="m-0 max-w-[38ch] text-sm leading-[1.8] font-light text-pretty text-[#9a9a9a]">
+              Architecture in light, emotion in form. High-end lighting for spaces that deserve
+              nothing less.
             </p>
           </div>
 
           <div>
-            <div
-              style={{
-                fontSize: 11,
-                letterSpacing: "0.28em",
-                textTransform: "uppercase",
-                color: "#6f6f6f",
-                marginBottom: 24,
-              }}
-            >
+            <div className="mb-6 text-[11px] tracking-[0.28em] text-[#6f6f6f] uppercase">
               Explore
             </div>
-            <div style={{ display: "grid", gap: 14 }}>
+            <div className="grid gap-3.5">
               {navItems.map((item) => (
-                <FooterLink key={item.key} label={item.label} onClick={() => onNavigate(item.key)} />
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  className="text-sm font-light text-[#d8d8d8] transition-colors duration-250 hover:text-accent"
+                >
+                  {item.label}
+                </Link>
               ))}
+              <a
+                href={catalogueFile.href}
+                download
+                className="text-sm font-light text-[#d8d8d8] transition-colors duration-250 hover:text-accent"
+              >
+                Catalogue <span className="text-[#6f6f6f]">({catalogueFile.meta})</span>
+              </a>
             </div>
           </div>
 
           <div>
-            <div
-              style={{
-                fontSize: 11,
-                letterSpacing: "0.28em",
-                textTransform: "uppercase",
-                color: "#6f6f6f",
-                marginBottom: 24,
-              }}
-            >
+            <div className="mb-6 text-[11px] tracking-[0.28em] text-[#6f6f6f] uppercase">
               Contact
             </div>
-            <div style={{ display: "grid", gap: 14, fontSize: 14, fontWeight: 300, color: "#d8d8d8" }}>
-              <span>hello@fidatolighting.com</span>
-              <span>fidatolighting.com</span>
+            <div className="grid gap-3.5 text-sm font-light text-[#d8d8d8]">
+              <a
+                href={contactInfo.emailHref}
+                className="transition-colors duration-250 hover:text-accent"
+              >
+                {contactInfo.email}
+              </a>
+              <a
+                href={contactInfo.phoneHref}
+                className="transition-colors duration-250 hover:text-accent"
+              >
+                {contactInfo.phone}
+              </a>
+              <span>{contactInfo.website}</span>
+              <span className="max-w-[32ch] leading-[1.7] text-[#9a9a9a]">
+                {contactInfo.address}
+              </span>
             </div>
           </div>
         </div>
 
-        <div
-          style={{
-            display: "flex",
-            justifyContent: "space-between",
-            alignItems: "center",
-            paddingTop: 32,
-            fontSize: 11,
-            letterSpacing: "0.18em",
-            textTransform: "uppercase",
-            color: "#6f6f6f",
-          }}
-        >
+        <div className="flex flex-col gap-3 pt-8 text-[11px] tracking-[0.18em] text-[#6f6f6f] uppercase sm:flex-row sm:items-center sm:justify-between">
           <span>© 2026 Fidato Lighting</span>
           <span>Trust · Precision · Creativity</span>
         </div>
       </div>
     </footer>
-  );
-}
-
-function FooterLink({ label, onClick }: { label: string; onClick: () => void }) {
-  return (
-    <button
-      onClick={onClick}
-      style={{
-        background: "none",
-        border: "none",
-        padding: 0,
-        cursor: "pointer",
-        fontSize: 14,
-        fontWeight: 300,
-        color: "#d8d8d8",
-        transition: "color 0.25s",
-        textAlign: "left",
-        fontFamily: "var(--font-jost), sans-serif",
-      }}
-      onMouseEnter={(e) => { (e.currentTarget as HTMLElement).style.color = "#A2C037"; }}
-      onMouseLeave={(e) => { (e.currentTarget as HTMLElement).style.color = "#d8d8d8"; }}
-    >
-      {label}
-    </button>
   );
 }

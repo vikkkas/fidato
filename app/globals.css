@@ -1,17 +1,23 @@
 @import "tailwindcss";
 
-:root {
-  --accent: #A2C037;
-  --accent-dark: #7E9A24;
-  --ink: #111111;
-  --muted: #8a8a8a;
-  --border: #ececec;
-  --bg: #ffffff;
+@theme inline {
+  --font-sans: var(--font-jost), sans-serif;
+  --font-serif: var(--font-cormorant), serif;
+
+  --color-accent: #a2c037;
+  --color-accent-dark: #7e9a24;
+  --color-ink: #111111;
+  --color-coal: #0d0d0d;
+  --color-paper: #ffffff;
+  --color-muted: #8a8a8a;
+  --color-faint: #b0b0b0;
+  --color-hairline: #ececec;
+
+  --ease-luxe: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-* { box-sizing: border-box; }
-
-html, body {
+html,
+body {
   margin: 0;
   padding: 0;
   background: #ffffff;
@@ -23,32 +29,38 @@ html, body {
   color: #ffffff;
 }
 
-@keyframes fadeUp {
-  from { opacity: 0; transform: translateY(24px); }
-  to   { opacity: 1; transform: translateY(0); }
+@keyframes pulseDot {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.35;
+  }
 }
 
 @keyframes heroZoom {
-  from { transform: scale(1); }
-  to   { transform: scale(1.08); }
+  from {
+    transform: scale(1.04);
+  }
+  to {
+    transform: scale(1.14);
+  }
 }
 
-@keyframes pulseDot {
-  0%, 100% { opacity: 1; }
-  50%       { opacity: 0.35; }
+.hero-zoom {
+  animation: heroZoom 24s ease-in-out infinite alternate;
 }
 
-@keyframes marquee {
-  from { transform: translateX(0); }
-  to   { transform: translateX(-50%); }
+.pulse-dot {
+  animation: pulseDot 3s ease-in-out infinite;
 }
 
-.fade-up {
-  animation: fadeUp 0.9s ease both;
-}
-
-.fade-up-fast {
-  animation: fadeUp 0.7s ease both;
+@media (prefers-reduced-motion: reduce) {
+  .hero-zoom,
+  .pulse-dot {
+    animation: none;
+  }
 }
 
 input::placeholder,
@@ -59,5 +71,5 @@ textarea::placeholder {
 input:focus,
 textarea:focus {
   outline: none;
-  border-bottom-color: #111111 !important;
+  border-bottom-color: #111111;
 }

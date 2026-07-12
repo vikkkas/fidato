@@ -1,131 +1,173 @@
 "use client";
 
+import { useEffect, useState } from "react";
 import Image from "next/image";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { navItems } from "../lib/data";
 
-type Page = "home" | "products" | "about" | "contact";
+const EASE_LUXE = [0.22, 1, 0.36, 1] as const;
 
-interface HeaderProps {
-  currentPage: Page;
-  onNavigate: (page: Page) => void;
-  scrolled: boolean;
-}
+export default function Header() {
+  const pathname = usePathname();
+  const [scrolled, setScrolled] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);
+  const reduced = useReducedMotion();
 
-const navItems: { key: Page; label: string }[] = [
-  { key: "home", label: "Home" },
-  { key: "products", label: "Products" },
-  { key: "about", label: "About" },
-  { key: "contact", label: "Contact" },
-];
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 60);
+    window.addEventListener("scroll", onScroll, { passive: true });
+    onScroll();
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
-export default function Header({ currentPage, onNavigate, scrolled }: HeaderProps) {
-  const overHero = currentPage === "home" && !scrolled;
+  useEffect(() => setMenuOpen(false), [pathname]);
+
+  useEffect(() => {
+    document.documentElement.style.overflow = menuOpen ? "hidden" : "";
+    return () => {
+      document.documentElement.style.overflow = "";
+    };
+  }, [menuOpen]);
+
+  // Transparent over the home hero until the page is scrolled.
+  const overHero = pathname === "/" && !scrolled && !menuOpen;
+  const light = overHero || menuOpen; // white logo / links
 
   return (
+    <>
     <header
+      className="fixed inset-x-0 top-0 z-50 transition-[background-color,border-color,backdrop-filter] duration-500"
       style={{
-        position: "fixed",
-        top: 0,
-        left: 0,
-        right: 0,
-        zIndex: 50,
-        background: overHero ? "rgba(255,255,255,0)" : "rgba(255,255,255,0.92)",
-        backdropFilter: overHero ? "blur(0px)" : "blur(12px)",
-        WebkitBackdropFilter: overHero ? "blur(0px)" : "blur(12px)",
-        borderBottom: `1px solid ${overHero ? "rgba(255,255,255,0)" : "#ececec"}`,
-        transition: "background 0.5s ease, border-color 0.5s ease, backdrop-filter 0.5s ease",
+        background: overHero || menuOpen ? "rgba(255,255,255,0)" : "rgba(255,255,255,0.92)",
+        backdropFilter: overHero || menuOpen ? "blur(0px)" : "blur(12px)",
+        WebkitBackdropFilter: overHero || menuOpen ? "blur(0px)" : "blur(12px)",
+        borderBottom: `1px solid ${overHero || menuOpen ? "rgba(255,255,255,0)" : "#ececec"}`,
       }}
     >
       <div
-        style={{
-          maxWidth: 1440,
-          margin: "0 auto",
-          padding: "0 56px",
-          height: overHero ? 104 : 72,
-          display: "flex",
-          alignItems: "center",
-          justifyContent: "space-between",
-          transition: "height 0.5s cubic-bezier(0.22, 1, 0.36, 1)",
-        }}
+        className="mx-auto flex max-w-[1440px] items-center justify-between px-6 transition-[height] duration-500 ease-luxe sm:px-10 lg:px-14"
+        style={{ height: overHero ? 104 : 72 }}
       >
-        <button
-          onClick={() => onNavigate("home")}
-          style={{ cursor: "pointer", background: "none", border: "none", padding: 0, display: "flex", alignItems: "center", position: "relative" }}
-          aria-label="Go to home"
-        >
+        <Link href="/" aria-label="FIDATO — home" className="relative flex items-center">
           <Image
             src="/fidato-logo-black-t.png"
             alt="FIDATO"
             height={26}
             width={120}
-            style={{ height: 26, width: "auto", opacity: overHero ? 0 : 1, transition: "opacity 0.5s ease" }}
             priority
+            className="block h-[26px] w-auto transition-opacity duration-500"
+            style={{ opacity: light ? 0 : 1 }}
           />
           <Image
             src="/fidato-logo-white.png"
             alt=""
             height={26}
             width={120}
-            style={{ height: 26, width: "auto", position: "absolute", left: 0, top: 0, opacity: overHero ? 1 : 0, transition: "opacity 0.5s ease" }}
             priority
+            className="absolute top-0 left-0 block h-[26px] w-auto transition-opacity duration-500"
+            style={{ opacity: light ? 1 : 0 }}
+          />
+        </Link>
+
+        {/* Desktop nav */}
+        <nav className="hidden items-center gap-11 md:flex">
+          {navItems.map((item) => {
+            const active = pathname === item.href;
+            return (
+              <Link
+                key={item.href}
+                href={item.href}
+                className={`group relative pb-1.5 text-xs tracking-[0.22em] uppercase transition-colors duration-500 ${
+                  active ? "font-medium" : "font-normal"
+                }`}
+                style={{ color: overHero ? "#ffffff" : "#111111" }}
+              >
+                {item.label}
+                <span
+                  className="absolute inset-x-0 bottom-0 h-px origin-left bg-current opacity-0 transition-opacity duration-250 group-hover:bg-accent group-hover:opacity-100"
+                  style={
+                    active
+                      ? { opacity: 1, background: overHero ? "rgba(255,255,255,0.7)" : "#111111" }
+                      : undefined
+                  }
+                />
+                {active && (
+                  <motion.span
+                    layoutId="nav-underline"
+                    className="absolute inset-x-0 bottom-0 h-px"
+                    style={{ background: overHero ? "rgba(255,255,255,0.7)" : "#111111" }}
+                    transition={{ duration: 0.5, ease: EASE_LUXE }}
+                  />
+                )}
+              </Link>
+            );
+          })}
+        </nav>
+
+        {/* Mobile menu button */}
+        <button
+          type="button"
+          aria-expanded={menuOpen}
+          aria-label={menuOpen ? "Close menu" : "Open menu"}
+          onClick={() => setMenuOpen((v) => !v)}
+          className="flex h-10 w-10 flex-col items-end justify-center gap-[7px] md:hidden"
+        >
+          <motion.span
+            animate={menuOpen ? { rotate: 45, y: 4, width: 28 } : { rotate: 0, y: 0, width: 28 }}
+            className="block h-px"
+            style={{ background: light ? "#ffffff" : "#111111" }}
+          />
+          <motion.span
+            animate={menuOpen ? { rotate: -45, y: -4, width: 28 } : { rotate: 0, y: 0, width: 20 }}
+            className="block h-px"
+            style={{ background: light ? "#ffffff" : "#111111" }}
           />
         </button>
-
-        <nav style={{ display: "flex", alignItems: "center", gap: 44 }}>
-          {navItems.map((item) => (
-            <NavLink
-              key={item.key}
-              label={item.label}
-              active={currentPage === item.key}
-              overHero={overHero}
-              onClick={() => onNavigate(item.key)}
-            />
-          ))}
-        </nav>
       </div>
+
     </header>
-  );
-}
 
-function NavLink({
-  label,
-  active,
-  overHero,
-  onClick,
-}: {
-  label: string;
-  active: boolean;
-  overHero: boolean;
-  onClick: () => void;
-}) {
-  const color = overHero ? "#ffffff" : "#111111";
-  const underline = active ? (overHero ? "rgba(255,255,255,0.7)" : "#111111") : "transparent";
-
-  return (
-    <button
-      onClick={onClick}
-      style={{
-        cursor: "pointer",
-        background: "none",
-        border: "none",
-        padding: 0,
-        fontSize: 12,
-        letterSpacing: "0.22em",
-        textTransform: "uppercase",
-        fontWeight: active ? 500 : 400,
-        color,
-        paddingBottom: 6,
-        borderBottom: `1px solid ${underline}`,
-        transition: "border-color 0.25s, color 0.5s ease",
-        fontFamily: "var(--font-jost), sans-serif",
-      }}
-      onMouseEnter={(e) => {
-        if (!active) (e.currentTarget as HTMLElement).style.borderBottomColor = "#A2C037";
-      }}
-      onMouseLeave={(e) => {
-        if (!active) (e.currentTarget as HTMLElement).style.borderBottomColor = "transparent";
-      }}
-    >
-      {label}
-    </button>
+    {/* Mobile overlay menu — outside <header>: its backdrop-filter would
+        otherwise become the containing block for this fixed overlay. */}
+      <AnimatePresence>
+        {menuOpen && (
+          <motion.nav
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.4, ease: "easeOut" }}
+            className="fixed inset-0 z-40 flex flex-col justify-center bg-coal px-8 md:hidden"
+          >
+            {navItems.map((item, i) => (
+              <motion.div
+                key={item.href}
+                initial={reduced ? false : { opacity: 0, y: 28 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.7, delay: 0.08 + i * 0.07, ease: EASE_LUXE }}
+              >
+                <Link
+                  href={item.href}
+                  className={`block border-b border-white/10 py-5 font-serif text-4xl font-light ${
+                    pathname === item.href ? "text-accent" : "text-white"
+                  }`}
+                >
+                  {item.label}
+                </Link>
+              </motion.div>
+            ))}
+            <motion.div
+              initial={reduced ? false : { opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ duration: 0.7, delay: 0.45 }}
+              className="mt-10 text-[11px] tracking-[0.28em] text-white/40 uppercase"
+            >
+              Architecture in light
+            </motion.div>
+          </motion.nav>
+        )}
+      </AnimatePresence>
+    </>
   );
 }
