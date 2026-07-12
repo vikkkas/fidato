@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import Header from "./components/Header";
 import Footer from "./components/Footer";
 import HomePage from "./components/HomePage";
@@ -12,9 +12,18 @@ type Page = "home" | "products" | "about" | "contact";
 
 export default function FidatoSite() {
   const [page, setPage] = useState<Page>("home");
+  const [scrolled, setScrolled] = useState(false);
+
+  useEffect(() => {
+    const handler = () => setScrolled(window.scrollY > 60);
+    window.addEventListener("scroll", handler, { passive: true });
+    handler();
+    return () => window.removeEventListener("scroll", handler);
+  }, []);
 
   const navigate = (target: Page) => {
     setPage(target);
+    setScrolled(false);
     try {
       window.scrollTo({ top: 0, behavior: "instant" });
     } catch {
@@ -33,7 +42,7 @@ export default function FidatoSite() {
         flexDirection: "column",
       }}
     >
-      <Header currentPage={page} onNavigate={navigate} />
+      <Header currentPage={page} onNavigate={navigate} scrolled={scrolled} />
 
       {page === "home" && (
         <HomePage

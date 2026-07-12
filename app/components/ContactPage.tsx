@@ -20,7 +20,7 @@ export default function ContactPage() {
         style={{
           maxWidth: 1440,
           margin: "0 auto",
-          padding: "120px 56px 180px",
+          padding: "204px 56px 180px",
           display: "grid",
           gridTemplateColumns: "1fr 1fr",
           gap: 120,
@@ -47,6 +47,7 @@ export default function ContactPage() {
                 borderRadius: "50%",
                 background: "#A2C037",
                 display: "inline-block",
+                animation: "pulseDot 3s ease-in-out infinite",
               }}
             />
             <span>Contact</span>

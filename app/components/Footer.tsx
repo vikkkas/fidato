@@ -30,7 +30,7 @@ export default function Footer({ onNavigate }: FooterProps) {
         >
           <div>
             <Image
-              src="/fidato-logo-green.png"
+              src="/fidato-logo-green-t.png"
               alt="FIDATO"
               height={30}
               width={140}
