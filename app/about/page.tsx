@@ -41,7 +41,7 @@ export default function AboutPage() {
             </p>
             <p className="m-0 mb-8 text-base leading-[1.9] font-light text-pretty text-[#555555]">
               From sleek LED fittings to bespoke fixture systems, our extensive range offers
-              variety in size, shape, colour and style — while always aligning with one
+              variety in size, shape, colour and style while always aligning with one
               uncompromising goal: to define space, elevate mood and reflect craftsmanship.
             </p>
             <p className="m-0 mb-14 text-base leading-[1.9] font-light text-pretty text-[#555555]">

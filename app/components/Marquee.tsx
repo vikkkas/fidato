@@ -44,7 +44,7 @@ export default function Marquee() {
       <div ref={belt} className="inline-flex items-baseline will-change-transform">
         {[...marqueeNames, ...marqueeNames].map((name, i) => (
           <span key={i} className="inline-flex items-baseline gap-[72px] pl-[72px]">
-            <span className="font-serif text-[56px] font-light text-[#d9d9d6]">{name}</span>
+            <span className="font-serif text-[56px] font-light">{name}</span>
             <span className="inline-block size-[5px] self-center rounded-full bg-accent" />
           </span>
         ))}

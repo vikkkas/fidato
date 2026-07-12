@@ -18,7 +18,7 @@ export default function HomePage() {
           Fidato — Italian for &ldquo;trusted&rdquo;
         </div>
         <p className="m-auto max-w-[26ch] font-serif text-[clamp(32px,3.4vw,52px)] leading-[1.28] font-light text-pretty">
-          Lighting is more than illumination — it is emotion in form, made for those who demand
+          Lighting is more than illumination, it is emotion in form, made for those who demand
           nothing but the best.
         </p>
       </Reveal>
@@ -126,7 +126,7 @@ export default function HomePage() {
             Custom fixtures, engineered to your vision.
           </h2>
           <p className="m-0 mb-11 max-w-[44ch] text-[15px] leading-[1.8] font-light text-pretty text-[#555555]">
-            From sleek LED fittings to bespoke fixture systems, we design for visionaries —
+            From sleek LED fittings to bespoke fixture systems, we design for visionaries
             architects, designers and clients who see beyond the ordinary.
           </p>
           <Magnetic>

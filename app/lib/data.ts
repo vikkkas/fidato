@@ -134,7 +134,7 @@ export const values: Value[] = [
   {
     num: "01",
     title: "Trust",
-    body: "Each fixture is engineered for performance, reliability and durability — so the light you invest in endures.",
+    body: "Each fixture is engineered for performance, reliability and durability  so the light you invest in endures.",
   },
   {
     num: "02",
@@ -144,7 +144,7 @@ export const values: Value[] = [
   {
     num: "03",
     title: "Creativity",
-    body: "We design for visionaries — architects, designers and clients who see beyond the ordinary.",
+    body: "We design for visionaries architects, designers and clients who see beyond the ordinary.",
   },
 ];
 

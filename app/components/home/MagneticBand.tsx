@@ -125,7 +125,7 @@ export default function MagneticBand() {
                 One track. Infinite configurations.
               </h2>
               <p className="m-0 mb-11 max-w-[42ch] text-[15px] leading-[1.8] font-light text-pretty text-[#a8a8a8]">
-                From the 35mm magnetic track to the 5mm ultra slim and flexi belt series — spots,
+                From the 35mm magnetic track to the 5mm ultra slim and flexi belt series  spots,
                 linear modules and pendants snap anywhere along the line, and move as your space
                 evolves.
               </p>
