@@ -72,7 +72,7 @@ export default function Header() {
         </Link>
 
         {/* Desktop nav */}
-        <nav className="hidden items-center gap-11 md:flex">
+        <nav className="hidden items-center gap-8 lg:gap-11 md:flex">
           {navItems.map((item) => {
             const active = pathname === item.href;
             return (

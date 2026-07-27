@@ -1,22 +1,27 @@
 import type { Metadata } from "next";
-import { Jost, Cormorant_Garamond } from "next/font/google";
+import { Inter, Fraunces } from "next/font/google";
 import "./globals.css";
 import Header from "./components/Header";
 import Footer from "./components/Footer";
 import SmoothScroll from "./components/SmoothScroll";
 import { contactInfo } from "./lib/data";
 
-const jost = Jost({
+// Variable names kept as --font-jost / --font-cormorant so every component
+// that already references them (via font-sans / font-serif utilities and
+// var(--font-cormorant) inline styles) picks up the new faces with no
+// further changes.
+const jost = Inter({
   variable: "--font-jost",
   subsets: ["latin"],
   weight: ["300", "400", "500", "600"],
 });
 
-const cormorant = Cormorant_Garamond({
+const cormorant = Fraunces({
   variable: "--font-cormorant",
   subsets: ["latin"],
-  weight: ["300", "400", "500"],
+  weight: "variable",
   style: ["normal", "italic"],
+  axes: ["opsz", "SOFT", "WONK"],
 });
 
 const SITE_URL = "https://www.fidatolighting.com";

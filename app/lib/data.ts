@@ -4,6 +4,7 @@ export const navItems: NavItem[] = [
   { href: "/", label: "Home" },
   { href: "/products", label: "Products" },
   { href: "/about", label: "About" },
+  { href: "/careers", label: "Careers" },
   { href: "/contact", label: "Contact" },
 ];
 
@@ -128,6 +129,14 @@ export const spaces: Space[] = [
   },
 ];
 
+export type Stat = { value: number; suffix: string; label: string };
+
+export const stats: Stat[] = [
+  { value: 1000, suffix: "+", label: "Projects completed in Ahmedabad" },
+  { value: 2500, suffix: "+", label: "Projects completed globally" },
+  { value: 10, suffix: "", label: "Lighting series in the collection" },
+];
+
 export type Value = { num: string; title: string; body: string };
 
 export const values: Value[] = [
@@ -187,6 +196,24 @@ export const heroImage = {
   pexelsId: 13722826,
 };
 
+// Hero slideshow — the first slide is the original Pexels hero; the rest are
+// client-supplied renders dropped into public/ and cropped to match.
+export const heroSlides = [
+  // heroImage,
+  {
+    src: "/images/hero-2.jpg",
+    alt: "Elegant double-height living room at dusk with a grand crystal chandelier and city skyline view",
+  },
+  {
+    src: "/images/hero-3.jpg",
+    alt: "Golden hour in a luxe dining room lit by three sculptural pendant lights",
+  },
+  {
+    src: "/images/hero-4.jpg",
+    alt: "Luxurious penthouse living room at dusk with layered chandelier, cove and accent lighting",
+  },
+];
+
 export const featureMagneticImage = {
   src: "/images/feature-magnetic.jpg",
   alt: "Black magnetic track spotlights over a dark living space with a backlit display wall",
@@ -204,3 +231,43 @@ export const aboutStudioImage = {
   alt: "Two lighting designers reviewing drawings together at a studio workbench",
   pexelsId: 7774257,
 };
+
+export const careersTeamImage = {
+  src: "/images/careers-team.jpg",
+  alt: "The FIDATO team collaborating warmly around a studio table",
+  pexelsId: 3184291,
+};
+
+export type Perk = { num: string; title: string; body: string };
+
+export const perks: Perk[] = [
+  {
+    num: "01",
+    title: "Craft over convention",
+    body: "Work on fixtures that leave the ordinary behind — from magnetic track systems to fully bespoke commissions, every brief is a design problem worth solving properly.",
+  },
+  {
+    num: "02",
+    title: "Room to grow",
+    body: "A young, ambitious studio means real ownership early — you'll ship work that ends up in real spaces, not slide decks.",
+  },
+  {
+    num: "03",
+    title: "Learn the whole craft",
+    body: "From product engineering to lighting design to client delivery, we work close enough to the full process that you pick up more than one discipline.",
+  },
+  {
+    num: "04",
+    title: "A studio, not a hierarchy",
+    body: "Small team, direct access to decisions, and a culture that values precision and creative judgement over process for its own sake.",
+  },
+];
+
+export type Department = { name: string; desc: string };
+
+export const departments: Department[] = [
+  { name: "Product & Design", desc: "Fixture design, CMF, technical drawings" },
+  { name: "Engineering", desc: "LED, drivers, controls and manufacturing" },
+  { name: "Sales & Trade", desc: "Dealer, architect and project relationships" },
+  { name: "Operations", desc: "Supply chain, logistics, quality" },
+];

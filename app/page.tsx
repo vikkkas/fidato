@@ -5,7 +5,8 @@ import MagneticBand from "./components/home/MagneticBand";
 import Marquee from "./components/Marquee";
 import Reveal from "./components/Reveal";
 import Magnetic from "./components/Magnetic";
-import { featured, spaces, values, bespokeImage } from "./lib/data";
+import CountUp from "./components/CountUp";
+import { featured, spaces, values, bespokeImage, stats } from "./lib/data";
 
 export default function HomePage() {
   return (
@@ -22,6 +23,25 @@ export default function HomePage() {
           nothing but the best.
         </p>
       </Reveal>
+
+      {/* Stats */}
+      <section className="border-t border-b border-hairline">
+        <Reveal
+          stagger
+          className="mx-auto grid max-w-[1440px] grid-cols-1 gap-12 px-6 py-20 sm:grid-cols-3 sm:px-10 lg:px-14 lg:py-28"
+        >
+          {stats.map((s) => (
+            <div key={s.label} className="text-center sm:border-l sm:border-hairline sm:first:border-l-0">
+              <div className="font-serif text-[clamp(48px,6vw,80px)] leading-none font-light text-ink">
+                <CountUp to={s.value} suffix={s.suffix} />
+              </div>
+              <div className="mt-4 text-[13px] tracking-[0.1em] text-muted uppercase">
+                {s.label}
+              </div>
+            </div>
+          ))}
+        </Reveal>
+      </section>
 
       {/* Featured series */}
       <section className="mx-auto max-w-[1440px] px-6 pb-24 sm:px-10 lg:px-14 lg:pb-40">
