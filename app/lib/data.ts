@@ -23,14 +23,14 @@ export type Product = {
 
 const catalogue: [string, string, string, number][] = [
   [
-    "Spot & Track Light",
+    "Spot Light / Button Light / Track Light",
     "Button, spot and track systems",
     "Row of black directional spotlights mounted on an industrial track, glowing warm against a dark ceiling",
     675968,
   ],
   [
     "Movable Light",
-    "Directional, adjustable beams",
+    "Recessed & surface, 360° directional",
     "Black adjustable swing-arm wall lamps with conical shades on a stone wall",
     35898815,
   ],
@@ -42,12 +42,12 @@ const catalogue: [string, string, string, number][] = [
   ],
   [
     "COB Light",
-    "High-output single-source LEDs",
+    "High-output chip-on-board LEDs",
     "Close-up of a black COB LED spotlight fixture with a visible chip-on-board light source",
     10196700,
   ],
   [
-    "Linear Light",
+    "Linear Light / Dual / Triple",
     "Single, dual and triple profiles",
     "Warm linear LED profiles running along a copper-toned architectural ceiling",
     30644177,
@@ -59,13 +59,13 @@ const catalogue: [string, string, string, number][] = [
     8243138,
   ],
   [
-    "Magnetic Track 35mm",
-    "Modular magnetic series",
+    "Magnetic Light — Track Series 35mm",
+    "Modular magnetic track system",
     "Black modular track spotlights snapped onto a slim ceiling rail, in monochrome",
     9423268,
   ],
   [
-    "Magnetic Ultra Slim 5mm",
+    "Magnetic Light — 5mm Ultra Slim & Flexi Belt",
     "Ultra slim & flexi belt series",
     "Ultra-slim vertical light bar glowing warm white against a dark background",
     13870949,
@@ -77,8 +77,8 @@ const catalogue: [string, string, string, number][] = [
     33822837,
   ],
   [
-    "LED Strip & Drivers",
-    "Strips, remotes, Onyx LED sheet",
+    "LED Strip, Drivers, Remotes & Onyx LED Sheet",
+    "Strips, drivers, remotes and Onyx sheet",
     "Thin LED strip lines glowing across a dark ribbed surface",
     2156723,
   ],
