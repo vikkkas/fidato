@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import Link from "next/link";
 import Reveal from "../components/Reveal";
 import Eyebrow from "../components/Eyebrow";
 import Magnetic from "../components/Magnetic";
@@ -33,25 +34,27 @@ export default function ProductsPage() {
         <div className="grid grid-cols-1 gap-x-12 gap-y-16 md:grid-cols-2 lg:gap-y-20">
           {products.map((p, i) => (
             <Reveal key={p.num} delay={(i % 2) * 0.12} className="group">
-              <div className="overflow-hidden bg-[#101010]">
-                <Image
-                  src={p.src}
-                  alt={p.alt}
-                  width={1200}
-                  height={1300}
-                  sizes="(min-width: 768px) 45vw, 100vw"
-                  className="block h-[380px] w-full object-cover transition-transform duration-[1100ms] ease-luxe group-hover:scale-[1.06] lg:h-[480px]"
-                />
-              </div>
-              <div className="mt-7 flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2 border-t border-hairline pt-[22px]">
-                <div className="flex items-baseline gap-[18px]">
-                  <span className="text-[11px] tracking-[0.2em] text-faint">{p.num}</span>
-                  <span className="text-[15px] font-medium tracking-[0.16em] uppercase">
-                    {p.name}
-                  </span>
+              <Link href={`/products/${p.slug}`} className="block">
+                <div className="overflow-hidden bg-[#101010]">
+                  <Image
+                    src={p.src}
+                    alt={p.alt}
+                    width={1200}
+                    height={1300}
+                    sizes="(min-width: 768px) 45vw, 100vw"
+                    className="block h-[380px] w-full object-cover transition-transform duration-[1100ms] ease-luxe group-hover:scale-[1.06] lg:h-[480px]"
+                  />
                 </div>
-                <span className="text-right text-[13px] font-light text-muted">{p.desc}</span>
-              </div>
+                <div className="mt-7 flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2 border-t border-hairline pt-[22px]">
+                  <div className="flex items-baseline gap-[18px]">
+                    <span className="text-[11px] tracking-[0.2em] text-faint">{p.num}</span>
+                    <span className="text-[15px] font-medium tracking-[0.16em] uppercase">
+                      {p.name}
+                    </span>
+                  </div>
+                  <span className="text-right text-[13px] font-light text-muted">{p.desc}</span>
+                </div>
+              </Link>
             </Reveal>
           ))}
         </div>
