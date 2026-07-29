@@ -14,11 +14,28 @@ export const navItems: NavItem[] = [
  */
 export type Product = {
   num: string;
+  slug: string;
   name: string;
   desc: string;
   src: string;
   alt: string;
   pexelsId: number;
+  variants: Variant[];
+};
+
+export type Variant = {
+  code: string;
+  name: string;
+  colors: string[];
+  cct: string[];
+  watt: string[];
+  depth?: string;
+  cutout?: string;
+  dimension?: string;
+  length?: string;
+  rotation?: string;
+  src: string;
+  alt: string;
 };
 
 const catalogue: [string, string, string, number][] = [
@@ -84,13 +101,150 @@ const catalogue: [string, string, string, number][] = [
   ],
 ];
 
+const slugs = [
+  "spot-button-track-light",
+  "movable-light",
+  "downlighter",
+  "cob-light",
+  "linear-light",
+  "surface-light",
+  "magnetic-track-35mm",
+  "magnetic-slim-flexi",
+  "application-light",
+  "led-strip-drivers",
+];
+
+const spotButtonTrackVariants: Variant[] = [
+  {
+    code: "FDT-1108",
+    name: "Spot Light",
+    colors: ["white"],
+    cct: ["3K", "4K", "5K", "6K", "CCT"],
+    watt: ["7W"],
+    cutout: "32mm",
+    src: "/images/products/fdt-1108.jpg",
+    alt: "FIDATO FDT-1108 recessed spot light product photo",
+  },
+  {
+    code: "FDT-1152",
+    name: "Track Light",
+    colors: ["black"],
+    cct: ["4K"],
+    watt: ["12W", "24W", "36W"],
+    src: "/images/products/fdt-1152.jpg",
+    alt: "FIDATO FDT-1152 track light product photo",
+  },
+  {
+    code: "FDT-1153",
+    name: "Track Light",
+    colors: ["black", "white"],
+    cct: ["3K", "4K", "5K", "6K", "CCT"],
+    watt: ["12W", "24W", "36W"],
+    src: "/images/products/fdt-1153.jpg",
+    alt: "FIDATO FDT-1153 track light product photo",
+  },
+  {
+    code: "FDT-1154",
+    name: "Track Bar",
+    colors: ["black", "white"],
+    cct: [],
+    watt: [],
+    length: "1 METER | 2 METER",
+    src: "/images/products/fdt-1154.jpg",
+    alt: "FIDATO FDT-1154 track bar product photo",
+  },
+  {
+    code: "FDT-1260",
+    name: "Spot Light",
+    colors: ["black"],
+    cct: ["3K"],
+    watt: ["2W"],
+    depth: "64mm",
+    cutout: "20mm",
+    src: "/images/products/fdt-1260.jpg",
+    alt: "FIDATO FDT-1260 recessed spot light product photo",
+  },
+  {
+    code: "FDT-1201",
+    name: "Spot Light",
+    colors: ["white"],
+    cct: ["3K"],
+    watt: ["1W"],
+    depth: "26 mm",
+    cutout: "17 mm",
+    src: "/images/products/fdt-1201.jpg",
+    alt: "FIDATO FDT-1201 recessed spot light product photo",
+  },
+  {
+    code: "FDT-1202",
+    name: "Spot Light",
+    colors: ["black", "white"],
+    cct: ["3K"],
+    watt: ["3W"],
+    depth: "28 mm",
+    cutout: "25 mm",
+    src: "/images/products/fdt-1202.jpg",
+    alt: "FIDATO FDT-1202 recessed spot light product photo",
+  },
+  {
+    code: "FDT-1203",
+    name: "Spot Light",
+    colors: ["white", "rose-gold"],
+    cct: ["3K"],
+    watt: ["3W"],
+    depth: "28 mm",
+    cutout: "25 mm",
+    src: "/images/products/fdt-1203.jpg",
+    alt: "FIDATO FDT-1203 recessed spot light product photo",
+  },
+  {
+    code: "FDT-1204",
+    name: "Spot Light",
+    colors: ["black"],
+    cct: ["3K"],
+    watt: ["3W"],
+    depth: "28 mm",
+    cutout: "30 mm",
+    src: "/images/products/fdt-1204.jpg",
+    alt: "FIDATO FDT-1204 recessed spot light product photo",
+  },
+  {
+    code: "FDT-1205",
+    name: "Spot Light",
+    colors: ["black"],
+    cct: ["3K"],
+    watt: ["3W"],
+    depth: "28 mm",
+    cutout: "30 mm",
+    src: "/images/products/fdt-1205.jpg",
+    alt: "FIDATO FDT-1205 recessed spot light product photo",
+  },
+  {
+    code: "FDT-1206",
+    name: "Spot Light",
+    colors: ["black"],
+    cct: ["3K"],
+    watt: ["3W"],
+    depth: "24 mm",
+    cutout: "30 mm",
+    src: "/images/products/fdt-1206.jpg",
+    alt: "FIDATO FDT-1206 recessed spot light product photo",
+  },
+];
+
+const variantsBySlug: Record<string, Variant[]> = {
+  "spot-button-track-light": spotButtonTrackVariants,
+};
+
 export const products: Product[] = catalogue.map(([name, desc, alt, pexelsId], i) => ({
   num: String(i + 1).padStart(2, "0"),
+  slug: slugs[i],
   name,
   desc,
   alt,
   pexelsId,
   src: `/images/cat-${i + 1}.jpg`,
+  variants: variantsBySlug[slugs[i]] ?? [],
 }));
 
 // Same picks as the design: Magnetic Track 35mm, Linear Light, Downlighter
