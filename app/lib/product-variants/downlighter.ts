@@ -1,0 +1,48 @@
+import type { Variant } from "./types";
+
+export const downlighterVariants: Variant[] = [
+  {
+    code: "FDT-1101",
+    name: "Downlighter",
+    colors: ["black", "white"],
+    cct: ["3K", "4K", "6K", "CCT"],
+    watt: ["7W", "12W", "18W"],
+    depth: "41 mm",
+    cutout: "63 mm",
+    src: "/images/products/fdt-1101.jpg",
+    alt: "FIDATO FDT-1101 downlighter product photo",
+  },
+  {
+    code: "FDT-1102",
+    name: "Downlighter",
+    colors: ["white"],
+    cct: ["3K", "4K", "5K", "6K"],
+    watt: ["12W", "18W"],
+    depth: "45 mm",
+    cutout: "75 mm",
+    src: "/images/products/fdt-1102.jpg",
+    alt: "FIDATO FDT-1102 downlighter product photo",
+  },
+  {
+    code: "FDT-1134",
+    name: "Downlighter",
+    colors: ["white"],
+    cct: ["3K", "4K", "6K"],
+    watt: ["8W", "12W", "15W", "18W", "24W"],
+    depth: "24 mm",
+    cutout: "49 mm",
+    src: "/images/products/fdt-1134.jpg",
+    alt: "FIDATO FDT-1134 downlighter product photo",
+  },
+  {
+    code: "FDT-1238",
+    name: "Downlighter",
+    colors: ["white"],
+    cct: ["CCT"],
+    watt: ["15W", "20W"],
+    depth: "53 mm",
+    cutout: "81 mm",
+    src: "/images/products/fdt-1238.jpg",
+    alt: "FIDATO FDT-1238 downlighter product photo",
+  },
+];
