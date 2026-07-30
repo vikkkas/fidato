@@ -1,3 +1,17 @@
+import type { Variant } from "./product-variants/types";
+import { spotButtonTrackVariants } from "./product-variants/spot-button-track-light";
+import { movableLightVariants } from "./product-variants/movable-light";
+import { downlighterVariants } from "./product-variants/downlighter";
+import { cobLightVariants } from "./product-variants/cob-light";
+import { linearLightVariants } from "./product-variants/linear-light";
+import { surfaceLightVariants } from "./product-variants/surface-light";
+import { magneticTrack35mmVariants } from "./product-variants/magnetic-track-35mm";
+import { magneticSlimFlexiVariants } from "./product-variants/magnetic-slim-flexi";
+import { applicationLightVariants } from "./product-variants/application-light";
+import { ledStripDriversVariants } from "./product-variants/led-strip-drivers";
+
+export type { Variant } from "./product-variants/types";
+
 export type NavItem = { href: string; label: string };
 
 export const navItems: NavItem[] = [
@@ -21,21 +35,6 @@ export type Product = {
   alt: string;
   pexelsId: number;
   variants: Variant[];
-};
-
-export type Variant = {
-  code: string;
-  name: string;
-  colors: string[];
-  cct: string[];
-  watt: string[];
-  depth?: string;
-  cutout?: string;
-  dimension?: string;
-  length?: string;
-  rotation?: string;
-  src: string;
-  alt: string;
 };
 
 const catalogue: [string, string, string, number][] = [
@@ -114,126 +113,17 @@ const slugs = [
   "led-strip-drivers",
 ];
 
-const spotButtonTrackVariants: Variant[] = [
-  {
-    code: "FDT-1108",
-    name: "Spot Light",
-    colors: ["white"],
-    cct: ["3K", "4K", "5K", "6K", "CCT"],
-    watt: ["7W"],
-    cutout: "32mm",
-    src: "/images/products/fdt-1108.jpg",
-    alt: "FIDATO FDT-1108 recessed spot light product photo",
-  },
-  {
-    code: "FDT-1152",
-    name: "Track Light",
-    colors: ["black"],
-    cct: ["4K"],
-    watt: ["12W", "24W", "36W"],
-    src: "/images/products/fdt-1152.jpg",
-    alt: "FIDATO FDT-1152 track light product photo",
-  },
-  {
-    code: "FDT-1153",
-    name: "Track Light",
-    colors: ["black", "white"],
-    cct: ["3K", "4K", "5K", "6K", "CCT"],
-    watt: ["12W", "24W", "36W"],
-    src: "/images/products/fdt-1153.jpg",
-    alt: "FIDATO FDT-1153 track light product photo",
-  },
-  {
-    code: "FDT-1154",
-    name: "Track Bar",
-    colors: ["black", "white"],
-    cct: [],
-    watt: [],
-    length: "1 METER | 2 METER",
-    src: "/images/products/fdt-1154.jpg",
-    alt: "FIDATO FDT-1154 track bar product photo",
-  },
-  {
-    code: "FDT-1260",
-    name: "Spot Light",
-    colors: ["black"],
-    cct: ["3K"],
-    watt: ["2W"],
-    depth: "64mm",
-    cutout: "20mm",
-    src: "/images/products/fdt-1260.jpg",
-    alt: "FIDATO FDT-1260 recessed spot light product photo",
-  },
-  {
-    code: "FDT-1201",
-    name: "Spot Light",
-    colors: ["white"],
-    cct: ["3K"],
-    watt: ["1W"],
-    depth: "26 mm",
-    cutout: "17 mm",
-    src: "/images/products/fdt-1201.jpg",
-    alt: "FIDATO FDT-1201 recessed spot light product photo",
-  },
-  {
-    code: "FDT-1202",
-    name: "Spot Light",
-    colors: ["black", "white"],
-    cct: ["3K"],
-    watt: ["3W"],
-    depth: "28 mm",
-    cutout: "25 mm",
-    src: "/images/products/fdt-1202.jpg",
-    alt: "FIDATO FDT-1202 recessed spot light product photo",
-  },
-  {
-    code: "FDT-1203",
-    name: "Spot Light",
-    colors: ["white", "rose-gold"],
-    cct: ["3K"],
-    watt: ["3W"],
-    depth: "28 mm",
-    cutout: "25 mm",
-    src: "/images/products/fdt-1203.jpg",
-    alt: "FIDATO FDT-1203 recessed spot light product photo",
-  },
-  {
-    code: "FDT-1204",
-    name: "Spot Light",
-    colors: ["black"],
-    cct: ["3K"],
-    watt: ["3W"],
-    depth: "28 mm",
-    cutout: "30 mm",
-    src: "/images/products/fdt-1204.jpg",
-    alt: "FIDATO FDT-1204 recessed spot light product photo",
-  },
-  {
-    code: "FDT-1205",
-    name: "Spot Light",
-    colors: ["black"],
-    cct: ["3K"],
-    watt: ["3W"],
-    depth: "28 mm",
-    cutout: "30 mm",
-    src: "/images/products/fdt-1205.jpg",
-    alt: "FIDATO FDT-1205 recessed spot light product photo",
-  },
-  {
-    code: "FDT-1206",
-    name: "Spot Light",
-    colors: ["black"],
-    cct: ["3K"],
-    watt: ["3W"],
-    depth: "24 mm",
-    cutout: "30 mm",
-    src: "/images/products/fdt-1206.jpg",
-    alt: "FIDATO FDT-1206 recessed spot light product photo",
-  },
-];
-
 const variantsBySlug: Record<string, Variant[]> = {
   "spot-button-track-light": spotButtonTrackVariants,
+  "movable-light": movableLightVariants,
+  downlighter: downlighterVariants,
+  "cob-light": cobLightVariants,
+  "linear-light": linearLightVariants,
+  "surface-light": surfaceLightVariants,
+  "magnetic-track-35mm": magneticTrack35mmVariants,
+  "magnetic-slim-flexi": magneticSlimFlexiVariants,
+  "application-light": applicationLightVariants,
+  "led-strip-drivers": ledStripDriversVariants,
 };
 
 export const products: Product[] = catalogue.map(([name, desc, alt, pexelsId], i) => ({

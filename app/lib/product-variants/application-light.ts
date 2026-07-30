@@ -1,0 +1,51 @@
+import type { Variant } from "./types";
+
+export const applicationLightVariants: Variant[] = [
+  {
+    code: "FDT-1218",
+    name: "Application Light",
+    colors: ["white"],
+    cct: ["3K", "4K", "5K", "6K", "CCT"],
+    watt: ["12W"],
+    src: "/images/products/fdt-1218.jpg",
+    alt: "Application Light FDT-1218",
+  },
+  {
+    code: "FDT-1219",
+    name: "Application Light",
+    colors: ["white"],
+    cct: ["3K", "4K", "5K", "6K", "CCT"],
+    watt: ["12W", "18W"],
+    src: "/images/products/fdt-1219.jpg",
+    alt: "Application Light FDT-1219",
+  },
+  {
+    code: "FDT-1222",
+    name: "Application Light",
+    colors: ["white"],
+    cct: ["3K", "4K", "5K", "6K", "CCT"],
+    watt: ["12W", "18W"],
+    depth: "73 mm",
+    cutout: "81 mm",
+    src: "/images/products/fdt-1222.jpg",
+    alt: "Application Light FDT-1222",
+  },
+  {
+    code: "FDT-1285",
+    name: "Application Light",
+    colors: ["white"],
+    cct: ["3K", "4K", "5K", "6K"],
+    watt: ["7W"],
+    src: "/images/products/fdt-1285.jpg",
+    alt: "Application Light FDT-1285",
+  },
+  {
+    code: "FDT-1286",
+    name: "Application Light",
+    colors: ["white"],
+    cct: ["3K", "4K", "5K", "6K"],
+    watt: ["7W"],
+    src: "/images/products/fdt-1286.jpg",
+    alt: "Application Light FDT-1286",
+  },
+];
