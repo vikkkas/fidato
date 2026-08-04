@@ -3,7 +3,7 @@ import Image from "next/image";
 import Reveal from "../components/Reveal";
 import Eyebrow from "../components/Eyebrow";
 import ApplicationForm from "./ApplicationForm";
-import { perks, departments, careersTeamImage, contactInfo } from "../lib/data";
+import { perks, departments, jobOpenings, careersTeamImage, contactInfo } from "../lib/data";
 
 export const metadata: Metadata = {
   title: "Careers — FIDATO",
@@ -85,17 +85,64 @@ export default function CareersPage() {
         </div>
       </section>
 
-      {/* Open roles / application */}
-      <section className="mx-auto grid max-w-[1440px] grid-cols-1 gap-16 px-6 pt-28 pb-28 sm:px-10 lg:grid-cols-2 lg:gap-[120px] lg:px-14 lg:pt-[140px] lg:pb-[180px]">
-        <div>
+      {/* Open roles */}
+      <section className="border-t border-hairline">
+        <div className="mx-auto max-w-[1440px] px-6 pt-28 pb-20 sm:px-10 lg:px-14 lg:pt-[140px] lg:pb-24">
           <Eyebrow className="mb-8">Open applications</Eyebrow>
           <h2 className="m-0 mb-7 font-serif text-[clamp(32px,3.2vw,48px)] leading-[1.15] font-light text-pretty">
-            No open roles posted right now — but we&rsquo;re always meeting good people.
+            We&rsquo;re hiring across the studio.
+          </h2>
+          <p className="m-0 mb-14 max-w-[60ch] text-[15px] leading-[1.8] font-light text-pretty text-[#555555]">
+            {jobOpenings.reduce((sum, j) => sum + j.openings, 0)} positions open across{" "}
+            {jobOpenings.length}{" "} roles. Find where you&rsquo;d fit and share your portfolio or
+            resume below.
+          </p>
+
+          <Reveal stagger className="border-t border-ink">
+            {jobOpenings.map((job) => (
+              <div key={job.title} className="grid gap-3 border-b border-hairline py-9 lg:grid-cols-[1fr_2fr] lg:gap-10">
+                <div>
+                  <h3 className="m-0 mb-2 font-serif text-2xl font-light">{job.title}</h3>
+                  <div className="text-[13px] font-light text-muted">
+                    {job.openings} {job.openings === 1 ? "opening" : "openings"} &middot;{" "}
+                    {job.experience === "-" ? "Fresher friendly" : job.experience}
+                  </div>
+                </div>
+                <div className="grid gap-4 sm:grid-cols-2">
+                  <div>
+                    <div className="mb-2 text-[11px] tracking-[0.28em] text-muted uppercase">
+                      Responsibilities
+                    </div>
+                    <p className="m-0 text-[14px] leading-[1.75] font-light text-pretty text-[#555555]">
+                      {job.responsibilities}
+                    </p>
+                  </div>
+                  <div>
+                    <div className="mb-2 text-[11px] tracking-[0.28em] text-muted uppercase">
+                      Skills required
+                    </div>
+                    <p className="m-0 text-[14px] leading-[1.75] font-light text-pretty text-[#555555]">
+                      {job.skills}
+                    </p>
+                  </div>
+                </div>
+              </div>
+            ))}
+          </Reveal>
+        </div>
+      </section>
+
+      {/* Application */}
+      <section className="mx-auto grid max-w-[1440px] grid-cols-1 gap-16 px-6 pt-28 pb-28 sm:px-10 lg:grid-cols-2 lg:gap-[120px] lg:px-14 lg:pt-[140px] lg:pb-[180px]">
+        <div>
+          <Eyebrow className="mb-8">Apply</Eyebrow>
+          <h2 className="m-0 mb-7 font-serif text-[clamp(32px,3.2vw,48px)] leading-[1.15] font-light text-pretty">
+            Tell us where you&rsquo;d fit.
           </h2>
           <p className="m-0 mb-11 max-w-[46ch] text-[15px] leading-[1.8] font-light text-pretty text-[#555555]">
-            If you think you&rsquo;d be a strong addition to the studio, tell us where you&rsquo;d
-            fit and share your portfolio or resume. We read every application and reply if
-            there&rsquo;s a match, now or in the future.
+            Share your portfolio or resume for one of the roles above, or if you think you&rsquo;d
+            be a strong addition to the studio regardless. We read every application and reply if
+            there&rsquo;s a match.
           </p>
           <div className="grid max-w-[420px] gap-9 border-t border-hairline pt-9">
             <div>

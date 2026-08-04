@@ -315,3 +315,92 @@ export const departments: Department[] = [
   { name: "Sales & Trade", desc: "Dealer, architect and project relationships" },
   { name: "Operations", desc: "Supply chain, logistics, quality" },
 ];
+
+export type JobOpening = {
+  title: string;
+  openings: number;
+  experience: string;
+  responsibilities: string;
+  skills: string;
+};
+
+export const jobOpenings: JobOpening[] = [
+  {
+    title: "Digital Marketing Executive",
+    openings: 1,
+    experience: "2yr - 3yr",
+    responsibilities:
+      "Manage social media, paid ads, content marketing, lead generation, campaign execution.",
+    skills: "Meta Ads, Google Ads, Canva, Content Creation, Communication",
+  },
+  {
+    title: "SEO Executive",
+    openings: 1,
+    experience: "2yr - 3yr",
+    responsibilities: "Handle website SEO, keyword research, Google ranking, backlink creation, analytics.",
+    skills: "SEO Tools, Google Analytics, Keyword Research, Technical SEO",
+  },
+  {
+    title: "Receptionist (Female)",
+    openings: 1,
+    experience: "2yr - 3yr",
+    responsibilities: "Manage front desk, client coordination, calls, visitor handling, scheduling meetings.",
+    skills: "Communication, Professional Etiquette, MS Office",
+  },
+  {
+    title: "Delivery & Assembly",
+    openings: 3,
+    experience: "1yr +",
+    responsibilities: "Product delivery, installation, assembly of lighting products, site coordination.",
+    skills: "Basic Electrical Knowledge, Teamwork, Physical Handling",
+  },
+  {
+    title: "Accountant",
+    openings: 1,
+    experience: "2yr - 3yr",
+    responsibilities: "Manage GST, invoices, vendor payments, bookkeeping, salary records, financial reporting.",
+    skills: "Tally, GST Filing, Excel, Accounting Knowledge",
+  },
+  {
+    title: "Sourcing Expert",
+    openings: 1,
+    experience: "2yr - 3yr",
+    responsibilities: "Vendor management, material sourcing, pricing negotiation, procurement planning.",
+    skills: "Negotiation, Vendor Handling, Procurement Knowledge",
+  },
+  {
+    title: "Office Boy",
+    openings: 1,
+    experience: "-",
+    responsibilities: "Office maintenance, pantry support, document handling, courier assistance.",
+    skills: "Discipline, Time Management",
+  },
+  {
+    title: "Project Manager",
+    openings: 3,
+    experience: "2yr - 3yr",
+    responsibilities: "Handle project execution, timelines, site coordination, client communication.",
+    skills: "Leadership, Project Coordination, Communication",
+  },
+  {
+    title: "Sales Executive",
+    openings: 10,
+    experience: "2yr - 3yr",
+    responsibilities: "Generate leads, client meetings, follow-ups, sales closure, relationship management.",
+    skills: "Sales Skills, Presentation, Negotiation",
+  },
+  {
+    title: "Floor / Experience Center Incharge (Female)",
+    openings: 1,
+    experience: "2yr - 3yr",
+    responsibilities: "Manage experience center operations, customer handling, display maintenance.",
+    skills: "Customer Service, Team Management",
+  },
+  {
+    title: "Lighting Expert",
+    openings: 1,
+    experience: "2yr - 3yr",
+    responsibilities: "Lighting consultation, technical guidance, lighting calculations, design support.",
+    skills: "Lighting Design, Technical Knowledge, AutoCAD/DIALux",
+  },
+];
