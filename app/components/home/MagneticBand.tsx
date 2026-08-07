@@ -118,7 +118,6 @@ export default function MagneticBand() {
 
             <div ref={copy}>
               <div className="mb-8 flex items-center gap-3 text-[11px] tracking-[0.32em] text-[#7f7f7f] uppercase">
-                <span className="pulse-dot inline-block size-1.5 rounded-full bg-accent" />
                 <span>Magnetic series</span>
               </div>
               <h2 className="m-0 mb-7 font-serif text-[clamp(36px,3.4vw,52px)] leading-[1.12] font-light text-pretty">

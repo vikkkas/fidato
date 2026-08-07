@@ -317,90 +317,197 @@ export const departments: Department[] = [
 ];
 
 export type JobOpening = {
+  slug: string;
   title: string;
+  department: string;
   openings: number;
   experience: string;
-  responsibilities: string;
-  skills: string;
+  location: string;
+  summary: string;
+  responsibilities: string[];
+  skills: string[];
 };
 
-export const jobOpenings: JobOpening[] = [
+function slugifyTitle(title: string): string {
+  return title
+    .toLowerCase()
+    .replace(/[()/]/g, "")
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "");
+}
+
+const rawJobOpenings: Omit<JobOpening, "slug">[] = [
   {
     title: "Digital Marketing Executive",
+    department: "Marketing",
     openings: 1,
-    experience: "2yr - 3yr",
-    responsibilities:
-      "Manage social media, paid ads, content marketing, lead generation, campaign execution.",
-    skills: "Meta Ads, Google Ads, Canva, Content Creation, Communication",
+    experience: "2–3 years",
+    location: "Ahmedabad, Studio HQ",
+    summary:
+      "Own the studio's presence across paid and organic channels, turning campaigns into qualified leads for the sales team.",
+    responsibilities: [
+      "Plan and run paid campaigns across Meta Ads and Google Ads",
+      "Manage social media content calendar and posting cadence",
+      "Produce content for campaigns, launches and product features",
+      "Generate and qualify leads for the sales pipeline",
+      "Execute end-to-end marketing campaigns and report on performance",
+    ],
+    skills: ["Meta Ads", "Google Ads", "Canva", "Content Creation", "Communication"],
   },
   {
     title: "SEO Executive",
+    department: "Marketing",
     openings: 1,
-    experience: "2yr - 3yr",
-    responsibilities: "Handle website SEO, keyword research, Google ranking, backlink creation, analytics.",
-    skills: "SEO Tools, Google Analytics, Keyword Research, Technical SEO",
+    experience: "2–3 years",
+    location: "Ahmedabad, Studio HQ",
+    summary:
+      "Grow organic visibility for the FIDATO site and catalogue through disciplined, technically sound SEO work.",
+    responsibilities: [
+      "Own on-page and technical SEO across the website",
+      "Run keyword research to guide content and page structure",
+      "Improve Google ranking for priority product and category pages",
+      "Build and maintain a quality backlink profile",
+      "Track performance with analytics and report monthly progress",
+    ],
+    skills: ["SEO Tools", "Google Analytics", "Keyword Research", "Technical SEO"],
   },
   {
-    title: "Receptionist (Female)",
+    title: "Receptionist",
+    department: "Operations",
     openings: 1,
-    experience: "2yr - 3yr",
-    responsibilities: "Manage front desk, client coordination, calls, visitor handling, scheduling meetings.",
-    skills: "Communication, Professional Etiquette, MS Office",
+    experience: "2–3 years",
+    location: "Ahmedabad, Studio HQ",
+    summary: "The first point of contact for the studio — setting the tone for every client and visitor who walks in.",
+    responsibilities: [
+      "Manage the front desk and greet visitors and clients",
+      "Handle incoming calls and route enquiries appropriately",
+      "Coordinate and schedule meetings across teams",
+      "Support day-to-day client coordination",
+    ],
+    skills: ["Communication", "Professional Etiquette", "MS Office"],
   },
   {
     title: "Delivery & Assembly",
+    department: "Operations",
     openings: 3,
-    experience: "1yr +",
-    responsibilities: "Product delivery, installation, assembly of lighting products, site coordination.",
-    skills: "Basic Electrical Knowledge, Teamwork, Physical Handling",
+    experience: "1+ years",
+    location: "Ahmedabad, site-based",
+    summary: "Get fixtures from the studio into finished spaces — safely installed and assembled to spec.",
+    responsibilities: [
+      "Deliver lighting products to client and project sites",
+      "Install and assemble fixtures on site",
+      "Coordinate timing and logistics with the project team",
+      "Handle products with care during transport and installation",
+    ],
+    skills: ["Basic Electrical Knowledge", "Teamwork", "Physical Handling"],
   },
   {
     title: "Accountant",
+    department: "Finance",
     openings: 1,
-    experience: "2yr - 3yr",
-    responsibilities: "Manage GST, invoices, vendor payments, bookkeeping, salary records, financial reporting.",
-    skills: "Tally, GST Filing, Excel, Accounting Knowledge",
+    experience: "2–3 years",
+    location: "Ahmedabad, Studio HQ",
+    summary: "Keep the studio's books precise and compliant as the business scales.",
+    responsibilities: [
+      "Manage GST filings and compliance",
+      "Process invoices and vendor payments",
+      "Maintain bookkeeping and salary records",
+      "Prepare financial reports for management",
+    ],
+    skills: ["Tally", "GST Filing", "Excel", "Accounting Knowledge"],
   },
   {
     title: "Sourcing Expert",
+    department: "Operations",
     openings: 1,
-    experience: "2yr - 3yr",
-    responsibilities: "Vendor management, material sourcing, pricing negotiation, procurement planning.",
-    skills: "Negotiation, Vendor Handling, Procurement Knowledge",
+    experience: "2–3 years",
+    location: "Ahmedabad, Studio HQ",
+    summary: "Manage the vendor relationships and material pipeline that keep production honest and on time.",
+    responsibilities: [
+      "Manage vendor relationships and onboarding",
+      "Source materials and components for production",
+      "Negotiate pricing and terms with suppliers",
+      "Plan procurement against project timelines",
+    ],
+    skills: ["Negotiation", "Vendor Handling", "Procurement Knowledge"],
   },
   {
     title: "Office Boy",
+    department: "Operations",
     openings: 1,
-    experience: "-",
-    responsibilities: "Office maintenance, pantry support, document handling, courier assistance.",
-    skills: "Discipline, Time Management",
+    experience: "Fresher friendly",
+    location: "Ahmedabad, Studio HQ",
+    summary: "Keep the studio running smoothly day to day.",
+    responsibilities: [
+      "Maintain office cleanliness and upkeep",
+      "Support pantry and hospitality needs",
+      "Handle document filing and courier drop-offs/pickups",
+    ],
+    skills: ["Discipline", "Time Management"],
   },
   {
     title: "Project Manager",
+    department: "Projects",
     openings: 3,
-    experience: "2yr - 3yr",
-    responsibilities: "Handle project execution, timelines, site coordination, client communication.",
-    skills: "Leadership, Project Coordination, Communication",
+    experience: "2–3 years",
+    location: "Ahmedabad, site + studio",
+    summary: "Own project execution end to end — from timeline to site coordination to client sign-off.",
+    responsibilities: [
+      "Lead project execution and manage timelines",
+      "Coordinate on-site work with vendors and installation teams",
+      "Communicate progress and issues directly with clients",
+      "Resolve site-level roadblocks quickly and decisively",
+    ],
+    skills: ["Leadership", "Project Coordination", "Communication"],
   },
   {
     title: "Sales Executive",
+    department: "Sales & Trade",
     openings: 10,
-    experience: "2yr - 3yr",
-    responsibilities: "Generate leads, client meetings, follow-ups, sales closure, relationship management.",
-    skills: "Sales Skills, Presentation, Negotiation",
+    experience: "2–3 years",
+    location: "Ahmedabad, field + studio",
+    summary: "Drive the studio's growth — building the dealer, architect and client relationships that turn into projects.",
+    responsibilities: [
+      "Generate and pursue new leads",
+      "Run client meetings and presentations",
+      "Follow up consistently through the sales cycle",
+      "Close sales and manage ongoing client relationships",
+    ],
+    skills: ["Sales Skills", "Presentation", "Negotiation"],
   },
   {
-    title: "Floor / Experience Center Incharge (Female)",
+    title: "Floor / Experience Center Incharge",
+    department: "Sales & Trade",
     openings: 1,
-    experience: "2yr - 3yr",
-    responsibilities: "Manage experience center operations, customer handling, display maintenance.",
-    skills: "Customer Service, Team Management",
+    experience: "2–3 years",
+    location: "Ahmedabad, Experience Center",
+    summary: "Run the experience center as the physical face of the FIDATO brand.",
+    responsibilities: [
+      "Manage day-to-day experience center operations",
+      "Handle walk-in customers and product demonstrations",
+      "Maintain displays and showroom presentation",
+      "Coordinate with sales on customer follow-through",
+    ],
+    skills: ["Customer Service", "Team Management"],
   },
   {
     title: "Lighting Expert",
+    department: "Product & Design",
     openings: 1,
-    experience: "2yr - 3yr",
-    responsibilities: "Lighting consultation, technical guidance, lighting calculations, design support.",
-    skills: "Lighting Design, Technical Knowledge, AutoCAD/DIALux",
+    experience: "2–3 years",
+    location: "Ahmedabad, Studio HQ",
+    summary: "Bring technical lighting expertise to client projects — from calculations to design guidance.",
+    responsibilities: [
+      "Provide lighting consultation for client projects",
+      "Perform lighting calculations and technical planning",
+      "Offer technical guidance to the design and sales teams",
+      "Support design development with lighting expertise",
+    ],
+    skills: ["Lighting Design", "Technical Knowledge", "AutoCAD/DIALux"],
   },
 ];
+
+export const jobOpenings: JobOpening[] = rawJobOpenings.map((job) => ({
+  ...job,
+  slug: slugifyTitle(job.title),
+}));

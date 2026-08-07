@@ -3,6 +3,7 @@ import Image from "next/image";
 import Reveal from "../components/Reveal";
 import Eyebrow from "../components/Eyebrow";
 import ApplicationForm from "./ApplicationForm";
+import JobListings from "./JobListings";
 import { perks, departments, jobOpenings, careersTeamImage, contactInfo } from "../lib/data";
 
 export const metadata: Metadata = {
@@ -94,46 +95,19 @@ export default function CareersPage() {
           </h2>
           <p className="m-0 mb-14 max-w-[60ch] text-[15px] leading-[1.8] font-light text-pretty text-[#555555]">
             {jobOpenings.reduce((sum, j) => sum + j.openings, 0)} positions open across{" "}
-            {jobOpenings.length}{" "} roles. Find where you&rsquo;d fit and share your portfolio or
-            resume below.
+            {jobOpenings.length} roles, spanning design, engineering, sales and operations. Open
+            a role to see responsibilities and the skills we&rsquo;re looking for.
           </p>
 
-          <Reveal stagger className="border-t border-ink">
-            {jobOpenings.map((job) => (
-              <div key={job.title} className="grid gap-3 border-b border-hairline py-9 lg:grid-cols-[1fr_2fr] lg:gap-10">
-                <div>
-                  <h3 className="m-0 mb-2 font-serif text-2xl font-light">{job.title}</h3>
-                  <div className="text-[13px] font-light text-muted">
-                    {job.openings} {job.openings === 1 ? "opening" : "openings"} &middot;{" "}
-                    {job.experience === "-" ? "Fresher friendly" : job.experience}
-                  </div>
-                </div>
-                <div className="grid gap-4 sm:grid-cols-2">
-                  <div>
-                    <div className="mb-2 text-[11px] tracking-[0.28em] text-muted uppercase">
-                      Responsibilities
-                    </div>
-                    <p className="m-0 text-[14px] leading-[1.75] font-light text-pretty text-[#555555]">
-                      {job.responsibilities}
-                    </p>
-                  </div>
-                  <div>
-                    <div className="mb-2 text-[11px] tracking-[0.28em] text-muted uppercase">
-                      Skills required
-                    </div>
-                    <p className="m-0 text-[14px] leading-[1.75] font-light text-pretty text-[#555555]">
-                      {job.skills}
-                    </p>
-                  </div>
-                </div>
-              </div>
-            ))}
-          </Reveal>
+          <JobListings />
         </div>
       </section>
 
       {/* Application */}
-      <section className="mx-auto grid max-w-[1440px] grid-cols-1 gap-16 px-6 pt-28 pb-28 sm:px-10 lg:grid-cols-2 lg:gap-[120px] lg:px-14 lg:pt-[140px] lg:pb-[180px]">
+      <section
+        id="apply"
+        className="mx-auto grid max-w-[1440px] grid-cols-1 gap-16 px-6 pt-28 pb-28 sm:px-10 lg:grid-cols-2 lg:gap-[120px] lg:px-14 lg:pt-[140px] lg:pb-[180px]"
+      >
         <div>
           <Eyebrow className="mb-8">Apply</Eyebrow>
           <h2 className="m-0 mb-7 font-serif text-[clamp(32px,3.2vw,48px)] leading-[1.15] font-light text-pretty">

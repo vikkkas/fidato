@@ -13,7 +13,6 @@ export default function Eyebrow({
         dark ? "text-[#7f7f7f]" : "text-muted"
       } ${className ?? ""}`}
     >
-      <span className="pulse-dot inline-block size-1.5 rounded-full bg-accent" />
       <span>{children}</span>
     </div>
   );

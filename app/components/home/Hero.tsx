@@ -127,7 +127,6 @@ export default function Hero() {
           transition={{ duration: 0.9, delay: 0.5, ease: EASE_LUXE }}
           className="mb-5 flex items-center gap-3 text-[11px] font-medium tracking-[0.32em] uppercase"
         >
-          <span className="pulse-dot inline-block size-1.5 rounded-full bg-accent" />
           <span>High-end lighting solutions</span>
         </motion.div>
 
