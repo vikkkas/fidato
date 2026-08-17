@@ -178,7 +178,7 @@ export type Stat = { value: number; suffix: string; label: string };
 export const stats: Stat[] = [
   { value: 1000, suffix: "+", label: "Projects completed in Ahmedabad" },
   { value: 2500, suffix: "+", label: "Projects completed globally" },
-  { value: 10, suffix: "", label: "Lighting series in the collection" },
+  { value: 10, suffix: "+", label: "Lighting series in the collection" },
 ];
 
 export type Value = { num: string; title: string; body: string };
