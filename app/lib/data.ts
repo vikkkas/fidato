@@ -461,7 +461,7 @@ const rawJobOpenings: Omit<JobOpening, "slug">[] = [
     skills: ["Leadership", "Project Coordination", "Communication"],
   },
   {
-    title: "Sales Executive",
+    title: "Business Development Executive",
     department: "Sales & Trade",
     openings: 10,
     experience: "2–3 years",
