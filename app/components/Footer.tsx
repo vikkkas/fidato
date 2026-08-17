@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import CatalogueDownloadButton from "./CatalogueDownloadButton";
 import { navItems, contactInfo, catalogueFile } from "../lib/data";
 
 export default function Footer() {
@@ -35,13 +36,9 @@ export default function Footer() {
                   {item.label}
                 </Link>
               ))}
-              <a
-                href={catalogueFile.href}
-                download
-                className="text-sm font-light text-[#d8d8d8] transition-colors duration-250 hover:text-accent"
-              >
+              <CatalogueDownloadButton className="cursor-pointer border-0 bg-transparent p-0 text-left font-sans text-sm font-light text-[#d8d8d8] transition-colors duration-250 hover:text-accent">
                 Catalogue <span className="text-[#6f6f6f]">({catalogueFile.meta})</span>
-              </a>
+              </CatalogueDownloadButton>
             </div>
           </div>
 

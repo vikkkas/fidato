@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import Image from "next/image";
 import Reveal from "../../components/Reveal";
 import Eyebrow from "../../components/Eyebrow";
+import CatalogueDownloadButton from "../../components/CatalogueDownloadButton";
 import { products, catalogueFile, type Variant } from "../../lib/data";
 
 type PageParams = { slug: string };
@@ -147,13 +148,9 @@ export default async function ProductDetailPage({
             <p className="m-0 text-[15px] font-light text-muted">
               Full specs for this series are being added.
             </p>
-            <a
-              href={catalogueFile.href}
-              download
-              className="mt-6 inline-block border-b border-[#d8d8d8] pb-1.5 text-xs tracking-[0.22em] text-ink uppercase transition-[border-color] duration-250 hover:border-accent"
-            >
+            <CatalogueDownloadButton className="mt-6 inline-block cursor-pointer border-0 border-b border-[#d8d8d8] bg-transparent px-0 pb-1.5 font-sans text-xs tracking-[0.22em] text-ink uppercase transition-[border-color] duration-250 hover:border-accent">
               {catalogueFile.label} — {catalogueFile.meta}
-            </a>
+            </CatalogueDownloadButton>
           </div>
         )}
       </section>

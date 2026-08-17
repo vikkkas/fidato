@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Eyebrow from "../components/Eyebrow";
 import Reveal from "../components/Reveal";
+import CatalogueDownloadButton from "../components/CatalogueDownloadButton";
 import ContactForm from "./ContactForm";
 import { contactInfo, catalogueFile } from "../lib/data";
 
@@ -57,12 +58,14 @@ export default function ContactPage() {
             />
             <ContactDetail label="Phone" value={contactInfo.phone} href={contactInfo.phoneHref} />
             <ContactDetail label="Studio" value={contactInfo.address} />
-            <ContactDetail
-              label="Catalogue"
-              value={`${catalogueFile.label} (${catalogueFile.meta})`}
-              href={catalogueFile.href}
-              download
-            />
+            <div className="border-t border-hairline pt-5">
+              <div className="mb-2.5 text-[11px] tracking-[0.28em] text-muted uppercase">
+                Catalogue
+              </div>
+              <CatalogueDownloadButton className="cursor-pointer border-0 bg-transparent p-0 text-left font-sans text-[17px] leading-[1.6] font-light transition-colors duration-250 hover:text-accent-dark">
+                {catalogueFile.label} ({catalogueFile.meta})
+              </CatalogueDownloadButton>
+            </div>
           </Reveal>
         </div>
 

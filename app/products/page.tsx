@@ -4,6 +4,7 @@ import Link from "next/link";
 import Reveal from "../components/Reveal";
 import Eyebrow from "../components/Eyebrow";
 import Magnetic from "../components/Magnetic";
+import CatalogueDownloadButton from "../components/CatalogueDownloadButton";
 import { products, catalogueFile } from "../lib/data";
 
 export const metadata: Metadata = {
@@ -21,13 +22,9 @@ export default function ProductsPage() {
         <h1 className="m-0 max-w-[16ch] font-serif text-[clamp(48px,5.6vw,84px)] leading-[1.05] font-light">
           Ten series. One uncompromising standard.
         </h1>
-        <a
-          href={catalogueFile.href}
-          download
-          className="mt-10 inline-block border-b border-[#d8d8d8] pb-1.5 text-xs tracking-[0.22em] text-ink uppercase transition-[border-color] duration-250 hover:border-accent"
-        >
+        <CatalogueDownloadButton className="mt-10 inline-block cursor-pointer border-0 border-b border-[#d8d8d8] bg-transparent px-0 pb-1.5 font-sans text-xs tracking-[0.22em] text-ink uppercase transition-[border-color] duration-250 hover:border-accent">
           {catalogueFile.label} — {catalogueFile.meta}
-        </a>
+        </CatalogueDownloadButton>
       </section>
 
       <section className="mx-auto max-w-[1440px] px-6 pb-28 sm:px-10 lg:px-14 lg:pb-[180px]">
@@ -78,13 +75,9 @@ export default function ProductsPage() {
           </div>
           <div className="lg:justify-self-end">
             <Magnetic>
-              <a
-                href={catalogueFile.href}
-                download
-                className="inline-block border border-[#3a3a3a] px-10 py-[17px] text-xs tracking-[0.22em] text-white uppercase transition-colors duration-300 hover:border-accent hover:text-accent"
-              >
+              <CatalogueDownloadButton className="inline-block cursor-pointer border border-[#3a3a3a] bg-transparent px-10 py-[17px] font-sans text-xs tracking-[0.22em] text-white uppercase transition-colors duration-300 hover:border-accent hover:text-accent">
                 {catalogueFile.label} · {catalogueFile.meta}
-              </a>
+              </CatalogueDownloadButton>
             </Magnetic>
           </div>
         </Reveal>
