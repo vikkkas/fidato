@@ -1,38 +1,25 @@
 "use client";
 
-import { useState } from "react";
+import { useActionState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import Magnetic from "../components/Magnetic";
+import { submitContactForm, type ContactState } from "./actions";
 
 const inputClass =
   "w-full border-0 border-b border-[#d8d8d8] bg-transparent px-0 py-3.5 font-sans text-[15px] font-light text-ink transition-[border-color] duration-250 focus:border-ink";
 
+const errorClass = "mt-1.5 text-xs font-light text-red-600";
+
+const initialState: ContactState = { status: "idle", errors: {} };
+
 export default function ContactForm() {
-  const [form, setForm] = useState({ name: "", company: "", email: "", message: "" });
-  const [status, setStatus] = useState<"idle" | "sending" | "sent">("idle");
+  const [state, formAction, pending] = useActionState(submitContactForm, initialState);
   const reduced = useReducedMotion();
-
-  const set = (key: keyof typeof form) => (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) =>
-    setForm((f) => ({ ...f, [key]: e.target.value }));
-
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (status !== "idle") return;
-    setStatus("sending");
-    // No backend yet — hand the enquiry to the studio inbox.
-    const body = encodeURIComponent(
-      `Name: ${form.name}\nCompany / practice: ${form.company}\nEmail: ${form.email}\n\n${form.message}`
-    );
-    window.location.href = `mailto:fidatolighting@gmail.com?subject=${encodeURIComponent(
-      "Project enquiry — " + (form.name || "FIDATO website")
-    )}&body=${body}`;
-    setTimeout(() => setStatus("sent"), 600);
-  };
 
   return (
     <div className="lg:pt-24">
       <AnimatePresence mode="wait">
-        {status === "sent" ? (
+        {state.status === "sent" ? (
           <motion.div
             key="sent"
             initial={reduced ? false : { opacity: 0, y: 24 }}
@@ -49,54 +36,63 @@ export default function ContactForm() {
         ) : (
           <motion.form
             key="form"
-            onSubmit={handleSubmit}
+            action={formAction}
             exit={reduced ? undefined : { opacity: 0, y: -16 }}
             transition={{ duration: 0.4 }}
             className="grid content-start gap-10"
           >
             <div className="grid grid-cols-1 gap-10 sm:grid-cols-2">
+              <div>
+                <input
+                  type="text"
+                  name="name"
+                  required
+                  placeholder="Name"
+                  aria-label="Name"
+                  aria-invalid={!!state.errors.name}
+                  className={inputClass}
+                />
+                {state.errors.name && <p className={errorClass}>{state.errors.name}</p>}
+              </div>
               <input
                 type="text"
-                required
-                placeholder="Name"
-                aria-label="Name"
-                value={form.name}
-                onChange={set("name")}
-                className={inputClass}
-              />
-              <input
-                type="text"
+                name="company"
                 placeholder="Company / practice"
                 aria-label="Company or practice"
-                value={form.company}
-                onChange={set("company")}
                 className={inputClass}
               />
             </div>
-            <input
-              type="email"
-              required
-              placeholder="Email"
-              aria-label="Email"
-              value={form.email}
-              onChange={set("email")}
-              className={inputClass}
-            />
+            <div>
+              <input
+                type="email"
+                name="email"
+                required
+                placeholder="Email"
+                aria-label="Email"
+                aria-invalid={!!state.errors.email}
+                className={inputClass}
+              />
+              {state.errors.email && <p className={errorClass}>{state.errors.email}</p>}
+            </div>
             <textarea
+              name="message"
               placeholder="Tell us about your project"
               aria-label="Tell us about your project"
               rows={5}
-              value={form.message}
-              onChange={set("message")}
               className={`${inputClass} resize-y`}
             />
+            {state.status === "error" && state.message && (
+              <p className={errorClass} aria-live="polite">
+                {state.message}
+              </p>
+            )}
             <Magnetic className="justify-self-start">
               <button
                 type="submit"
-                disabled={status === "sending"}
+                disabled={pending}
                 className="cursor-pointer border-0 bg-ink px-11 py-[18px] font-sans text-xs tracking-[0.22em] text-white uppercase transition-colors duration-250 hover:bg-accent-dark disabled:opacity-60"
               >
-                {status === "sending" ? "Sending…" : "Send enquiry"}
+                {pending ? "Sending…" : "Send enquiry"}
               </button>
             </Magnetic>
           </motion.form>
