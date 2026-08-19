@@ -215,9 +215,9 @@ export const catalogueFile = {
 export const contactInfo = {
   phone: "+91 63521 61220",
   phoneHref: "tel:+916352161220",
-  email: "fidatolighting@gmail.com",
-  emailHref: "mailto:fidatolighting@gmail.com",
-  website: "www.fidatolighting.com",
+  email: "contact@fidatolightings.com",
+  emailHref: "mailto:contact@fidatolightings.com",
+  website: "www.fidatolightings.com",
   address: "2, Chandrasen Bunglows, Judges Bunglow Lane Road, Opp. Atithi Hotel, Satellite, Ahmedabad 380015",
 };
 

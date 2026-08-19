@@ -1,6 +1,6 @@
 import type { MetadataRoute } from "next";
 
-const BASE = "https://www.fidatolighting.com";
+const BASE = "https://www.fidatolightings.com";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   return [

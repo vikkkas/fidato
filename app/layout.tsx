@@ -24,7 +24,7 @@ const cormorant = Fraunces({
   axes: ["opsz", "SOFT", "WONK"],
 });
 
-const SITE_URL = "https://www.fidatolighting.com";
+const SITE_URL = "https://www.fidatolightings.com";
 const DESCRIPTION =
   "High-end lighting solutions for discerning clients who demand nothing but the best. Spot & track, magnetic, linear, COB and bespoke LED lighting — Lighting the Extraordinary.";
 
